@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/ico" href="/favicon.ico">
+</head>
+<body>
+  <div class="section-div">
+    <h2 class="section-header">What</h2>
+    <div class="inner-div">
+      <p class="inner-text">The AXS file format (or Axis Xtensible Settings) is, as the name suggests, a file format made primarily for storing settings. It allows for single setting updates instead of rewriting the entire file to actually save.</p>
+      <p class="inner-text">It supports nested objects, arrays, and all common primitive types, making it suitable for both simple and complex settings structures.</p>
+    </div>
+  </div>
+
+  <div class="section-div">
+    <h2 class="section-header">Why</h2>
+    <div class="inner-div">
+      <p class="inner-text">As mentioned before, AXS was created due to lack of well-fitting file formats to store settings. That should be taken with a grain of salt, as I did about two Google searches before coming to that conclusion. Anyway, that is why I created the AXS file format - to finally have a way of storing settings in a meaningful way, without having to compromise on disk space (as one alternative would be to just store one setting per file).</p>
+    </div>
+  </div>
+
+  <div class="section-div">
+    <h2 class="section-header">How to use</h2>
+    <div class="inner-div">
+      <h3 class="subsection-header">Importing the library</h3>
+      <p class="inner-text">Add the following to your <code>build.gradle.kts</code>:</p>
+      <pre class="code-block axs-version"><code>implementation("dev.pgaxis:axs:{{version}}")</code></pre>
+      <p class="inner-text">or, when using <code>libs.version.toml</code>:</p>
+      <pre class="code-block axs-version"><code>[versions]
+axs = "{{version}}"
+
+[libraries]
+axs = { group = "dev.pgaxis", name = "axs", version.ref = "axs" }</code></pre>
+    </div>
+    <div class="inner-div">
+      <h3 class="subsection-header">Example</h3>
+      <p class="inner-text">Define your settings class and bind it to an AXS file:</p>
+      <pre class="code-block"><code>data class AppSettings(
+  var darkMode: Boolean = true,
+  var fontSize: Int = 14,
+  var username: String = "Axis"
+)
+
+val file = AxsFile("settings.axs")
+file.open()
+
+val settings = file.bind(AppSettings())
+
+// Read
+val isDark = settings.getValue(AppSettings::darkMode)
+
+// Write — automatically persisted to disk
+settings.setValue(AppSettings::darkMode, false)
+
+file.close()</code></pre>
+    </div>
+  </div>
+
+  <div class="section-div">
+    <h2 class="section-header">Where / Source</h2>
+    <div class="inner-div">
+      <p class="inner-text">The library is available on Maven Central:</p>
+      <pre class="code-block axs-version"><code>dev.pgaxis:axs:{{version}}</code></pre>
+    </div>
+    <div class="inner-div" style="text-align: center;">
+      <p class="inner-text">The source code is available on GitHub under the AGPL-3.0 license:</p>
+      <a href="https://github.com/PGAxis/AxsFileFormat" class="accent-link" target="_blank" rel="noopener">PGAxis/AxsFileFormat →</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
