@@ -1,0 +1,9 @@
+{
+  "name": "axs.pgaxis.dev",
+  "scripts": {
+    "test": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
